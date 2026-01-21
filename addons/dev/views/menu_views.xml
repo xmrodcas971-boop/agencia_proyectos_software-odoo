@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <!-- Top menu item -->
+        <menuitem name="Agencia Software" id="main_dev_menu" groups="group_dev_manager"/>
+        <!-- menu categories -->
+        <menuitem name="Agencia Software" id="dev_menu" groups="group_dev_manager" parent="main_dev_menu"/>
+        <!-- actions -->
+        <menuitem name="Clientes empresas" id="cliente_empresa_menu" parent="dev_menu" groups="group_dev_manager" action="cliente_empresa_list_action"/>
+        <menuitem name="Proyectos" id="proyecto_menu" parent="dev_menu" groups="group_dev_manager" action="proyecto_list_action"/>
+    </data>
+</odoo>

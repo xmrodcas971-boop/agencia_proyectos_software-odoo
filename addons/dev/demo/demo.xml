@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- CLIENTES EMPRESA -->
+  <record id="cliente_empresa_1" model="dev.cliente_empresa">
+    <field name="nombre_empresa">TechSolutions S.L.</field>
+    <field name="cif">B12345678</field>
+    <field name="email_contacto">contacto@techsolutions.es</field>
+    <field name="telefono">955123456</field>
+    <field name="activo">True</field>
+  </record>
+
+  <record id="cliente_empresa_2" model="dev.cliente_empresa">
+    <field name="nombre_empresa">InnovaCorp</field>
+    <field name="cif">B87654321</field>
+    <field name="email_contacto">info@innovacorp.com</field>
+    <field name="telefono">954987654</field>
+    <field name="activo">True</field>
+  </record>
+  <record id="cliente_empresa_3" model="dev.cliente_empresa">
+    <field name="nombre_empresa">Andalucía Digital</field>
+    <field name="cif">B11223344</field>
+    <field name="email_contacto">info@andaluciadigital.es</field>
+    <field name="telefono">957112233</field>
+    <field name="activo">True</field>
+  </record>
+
+  <record id="cliente_empresa_4" model="dev.cliente_empresa">
+    <field name="nombre_empresa">Soluciones Cloud S.A.</field>
+    <field name="cif">A99887766</field>
+    <field name="email_contacto">contacto@solucionescloud.com</field>
+    <field name="telefono">956998877</field>
+    <field name="activo">True</field>
+  </record>
+
+  <record id="cliente_empresa_5" model="dev.cliente_empresa">
+    <field name="nombre_empresa">Data Mining Corp</field>
+    <field name="cif">B55443322</field>
+    <field name="email_contacto">dmc@datamining.com</field>
+    <field name="telefono">955554433</field>
+    <field name="activo">False</field>
+  </record>
+
+  <!-- PROYECTOS -->
+  <record id="proyecto_1" model="dev.proyecto">
+    <field name="nombre">Web Corporativa</field>
+    <field name="descripcion">Desarrollo de página web corporativa</field>
+    <field name="fecha_inicio">2025-01-10 09:00:00</field>
+    <field name="fecha_fin">2025-03-15 18:00:00</field>
+    <field name="estado">progreso</field>
+    <field name="presupuesto">1500</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_1"/>
+  </record>
+
+  <record id="proyecto_2" model="dev.proyecto">
+    <field name="nombre">Aplicación móvil</field>
+    <field name="descripcion">App móvil para gestión interna</field>
+    <field name="fecha_inicio">2025-02-01 10:00:00</field>
+    <field name="fecha_fin">2025-06-30 19:00:00</field>
+    <field name="estado">borrador</field>
+    <field name="presupuesto">3000</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_1"/>
+  </record>
+
+  <record id="proyecto_3" model="dev.proyecto">
+    <field name="nombre">ERP personalizado</field>
+    <field name="descripcion">Implantación de ERP a medida</field>
+    <field name="fecha_inicio">2024-09-01 08:30:00</field>
+    <field name="fecha_fin">2025-01-31 17:00:00</field>
+    <field name="estado">finalizado</field>
+    <field name="presupuesto">5000</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_2"/>
+  </record>
+  <record id="proyecto_4" model="dev.proyecto">
+    <field name="nombre">Plataforma e-learning</field>
+    <field name="descripcion">Sistema de formación online</field>
+    <field name="fecha_inicio">2025-01-20 09:00:00</field>
+    <field name="fecha_fin">2025-05-20 18:00:00</field>
+    <field name="estado">progreso</field>
+    <field name="presupuesto">2200</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_3"/>
+  </record>
+
+  <record id="proyecto_5" model="dev.proyecto">
+    <field name="nombre">Migración a la nube</field>
+    <field name="descripcion">Migración de infraestructura on-premise a cloud</field>
+    <field name="fecha_inicio">2025-02-10 08:00:00</field>
+    <field name="fecha_fin">2025-04-30 17:00:00</field>
+    <field name="estado">finalizado</field>
+    <field name="presupuesto">4000</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_3"/>
+  </record>
+
+  <record id="proyecto_6" model="dev.proyecto">
+    <field name="nombre">CRM interno</field>
+    <field name="descripcion">Desarrollo de CRM para gestión comercial</field>
+    <field name="fecha_inicio">2025-03-01 09:30:00</field>
+    <field name="fecha_fin">2025-07-15 19:00:00</field>
+    <field name="estado">borrador</field>
+    <field name="presupuesto">1800</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_4"/>
+  </record>
+
+  <record id="proyecto_7" model="dev.proyecto">
+    <field name="nombre">Dashboard BI</field>
+    <field name="descripcion">Cuadros de mando para análisis de datos</field>
+    <field name="fecha_inicio">2024-10-01 08:00:00</field>
+    <field name="fecha_fin">2025-01-15 17:00:00</field>
+    <field name="estado">finalizado</field>
+    <field name="presupuesto">2600</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_5"/>
+  </record>
+
+  <record id="proyecto_8" model="dev.proyecto">
+    <field name="nombre">Automatización de procesos</field>
+    <field name="descripcion">Automatización mediante scripts y tareas programadas</field>
+    <field name="fecha_inicio">2024-11-05 09:00:00</field>
+    <field name="fecha_fin">2025-02-28 18:00:00</field>
+    <field name="estado">finalizado</field>
+    <field name="presupuesto">1200</field>
+    <field name="id_cliente_empresa" ref="cliente_empresa_5"/>
+  </record>
+</odoo>

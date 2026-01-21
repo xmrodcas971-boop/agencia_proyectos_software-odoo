@@ -1,0 +1,137 @@
+<odoo>
+  <record id="dev_cliente_empresa_form_view" model="ir.ui.view">
+    <field name="name">dev.cliente_empresa.form</field>
+    <field name="model">dev.cliente_empresa</field>
+    <field name="arch" type="xml">
+      <form string="Cliente Empresa">
+        <sheet layout="auto">
+          <group>
+            <field name="cif"/>
+          </group>
+          <notebook>
+            <page name="datos_empresa" string="Datos empresa cliente">
+              <group>
+                <field name="nombre_empresa" />
+                <field name="activo" />
+              </group>
+              <group>
+                <field name="email_contacto" />
+                <field name="telefono" />
+              </group>
+            </page>
+            <page name="proyectos" string="Proyectos">
+              <group>
+                <field name="ids_proyectos" widget="one2many" />
+              </group>
+            </page>
+          </notebook>
+          <newline></newline>
+          <button name="btn_eliminarProyectos" string="Eliminar proyectos" type="object" class="oe_highlight" />
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="dev_cliente_empresa_tree_view" model="ir.ui.view">
+    <field name="name">dev.cliente_empresa.tree</field>
+    <field name="model">dev.cliente_empresa</field>
+    <field name="arch" type="xml">
+      <tree string="Clientes Empresas">
+        <field name="nombre_empresa"/>
+        <field name="cif"/>
+        <field name="activo"/>
+        <field name="email_contacto"/>
+        <field name="telefono"/>
+        <field name="proyectos"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="dev_cliente_empresa_kanban_view" model="ir.ui.view">
+    <field name="name">dev.cliente_empresa.kanban</field>
+    <field name="model">dev.cliente_empresa</field>
+    <field name="arch" type="xml">
+      <kanban class="o_kanban_small_column">
+        <!-- Campos que el kanban necesita cargar -->
+        <field name="nombre_empresa"/>
+        <field name="cif"/>
+        <field name="email_contacto"/>
+        <field name="telefono"/>
+        <field name="activo"/>
+        <field name="proyectos"/>
+
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_global_click o_kanban_card">
+              <div class="o_kanban_card_header">
+                <strong>
+                  <field name="nombre_empresa"/>
+                </strong>
+              </div>
+
+              <div class="o_kanban_card_content">
+                <div>
+                  <strong>CIF:</strong>
+                  <field name="cif"/>
+                </div>
+
+                <div>
+                  <strong>Email de contacto:</strong>
+                  <field name="email_contacto"/>
+                </div>
+
+                <div>
+                  <strong>Telefono:</strong>
+                  <field name="telefono"/>
+                </div>
+                <div>
+                  <strong>Activo:</strong>
+                  <field name="activo"/>
+                </div>
+                <div>
+                  <strong>Proyectos totales:</strong>
+                  <field name="proyectos"/>
+                </div>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="dev_cliente_empresa_graph_view" model="ir.ui.view">
+    <field name="name">dev.cliente_empresa.graph</field>
+    <field name="model">dev.cliente_empresa</field>
+    <field name="arch" type="xml">
+      <graph string="Numero de proyectos por cliente empresa" type="bar">
+        <field name="nombre_empresa" />
+        <field name="proyectos" />
+      </graph>
+    </field>
+  </record>
+
+  <record id="dev_cliente_empresa_search_view" model="ir.ui.view">
+    <field name="name">dev.cliente_empresa.search</field>
+    <field name="model">dev.cliente_empresa</field>
+    <field name="arch" type="xml">
+      <search>
+        <filter name="search_proyectos" string="Proyectos > 2" domain="[('proyectos','>=',2)]" />
+        <filter name="search_activo" string="Activo" domain="[('activo','=',True)]" />
+        <group expand="0" string="Agrupar por...">
+          <filter name="group_by_activo" string="Activo" context="{'group_by':'activo'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="cliente_empresa_list_action" model="ir.actions.act_window">
+    <field name="name">Clientes empresas</field>
+    <field name="res_model">dev.cliente_empresa</field>
+    <field name="search_view_id" ref="dev_cliente_empresa_search_view"/>
+    <field name="view_mode">tree,form,kanban,graph</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Crea el primer cliente empresa</p>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+cliente_empresa_manager,cliente_empresa_manager,model_dev_cliente_empresa,group_dev_manager,1,1,1,1
+proyecto_manager,proyecto_manager,model_dev_proyecto,group_dev_manager,1,1,1,1
