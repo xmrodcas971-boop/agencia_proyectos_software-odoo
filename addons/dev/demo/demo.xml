@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+  <!-- añadir depues los datos nuevos -->
   <!-- CLIENTES EMPRESA -->
   <record id="cliente_empresa_1" model="dev.cliente_empresa">
     <field name="nombre_empresa">TechSolutions S.L.</field>
