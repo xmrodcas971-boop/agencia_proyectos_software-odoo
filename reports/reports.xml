@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report id="action_dev_cliente_empresa_report" string="Report" model="dev.cliente_empresa" report_type="qweb-pdf" name="dev.dev_cliente_empresa_template" />
+    <report id="action_dev_proyecto_report" string="Report" model="dev.proyecto" report_type="qweb-pdf" name="dev.dev_proyecto_template" />
+    <report id="action_dev_tarea_report" string="Informe de Tarea" model="dev.tarea" report_type="qweb-pdf" name="dev.dev_tarea_report_template" />
+    <report id="action_dev_tecnologia_report" string="Informe de Tecnología" model="dev.tecnologia" report_type="qweb-pdf" name="dev.dev_tecnologia_report_template" />
+</odoo>

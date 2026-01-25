@@ -1,0 +1,171 @@
+<odoo>
+    <record id="dev_proyecto_form_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.form</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <form string="Proyecto">
+                <header>
+                    <button name="btn_submit_borrador" string="Borrador" type="object" class="oe_highlight" />
+                    <button name="btn_submit_progreso" string="Progreso" type="object" class="oe_highlight" />
+                    <button name="btn_submit_finalizado" string="Finalizar" type="object" class="oe_highlight" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="nombre"/>
+                        <field name="estado" widget="statusbar" />
+                    </group>
+                    <group>
+                        <field name="fecha_inicio"/>
+                        <field name="fecha_fin"/>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                        <field name="presupuesto"/>
+                    </group>
+                    <group>
+                        <field name="id_cliente_empresa" widget="many2one"/>
+                        <!-- <field name="id_manager" widget="many2one"/> -->
+                        <field name="ids_tareas" widget="one2many" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dev_proyecto_tree_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.tree</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <tree string="Proyectos">
+                <field name="nombre"/>
+                <field name="descripcion"/>
+                <field name="estado"/>
+                <field name="presupuesto"/>
+                <field name="presupuesto_total"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="id_cliente_empresa" widget="many2one" />
+                <!-- <field name="id_manager" widget="many2one"/> -->
+                <field name="ids_tareas" widget="one2many"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dev_proyecto_kanban_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.kanban</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <!-- Campos que el kanban necesita cargar -->
+                <field name="nombre"/>
+                <field name="estado"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="descripcion"/>
+                <field name="presupuesto"/>
+                <field name="presupuesto_total"/>
+                <field name="id_cliente_empresa"/>
+                <!-- <field name="id_manager"/> -->
+                <field name="ids_tareas"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_card">
+                            <div class="o_kanban_card_header">
+                                <strong>
+                                    <field name="nombre"/>
+                                </strong>
+                            </div>
+
+                            <div class="o_kanban_card_content">
+                                <div>
+                                    <strong>Estado:</strong>
+                                    <field name="estado" widget="statusbar"/>
+                                </div>
+
+                                <div>
+                                    <strong>Duración:</strong>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_fin"/>
+                                </div>
+
+                                <div>
+                                    <strong>Descripción:</strong>
+                                    <field name="descripcion"/>
+                                </div>
+                                <div>
+                                    <strong>Presupuesto:</strong>
+                                    <field name="presupuesto"/>
+                                </div>
+                                <div>
+                                    <strong>Presupuesto total:</strong>
+                                    <field name="presupuesto_total"/>
+                                </div>
+                            </div>
+
+                            <div class="o_kanban_card_footer">
+                                <div>
+                                    <strong>Cliente:</strong>
+                                    <field name="id_cliente_empresa" widget="many2one_tags"/>
+                                </div>
+                                <!-- <div>
+                                    <strong>Manager:</strong>
+                                    <field name="id_manager" widget="many2one_tags"/>
+                                </div> -->
+                                <div>
+                                    <strong>Tareas:</strong>
+                                    <field name="ids_tareas" widget="one2many_tags"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="dev_proyecto_calendar_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.calendar</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <calendar string="Proyectos" color="nombre" date_start="fecha_inicio" date_stop="fecha_fin" mode="month">
+                <field name="nombre"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="dev_proyecto_graph_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.graph</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <graph string="Presupuesto con porcentaje aplicado por proyecto" type="bar">
+                <field name="nombre" />
+                <field name="presupuesto_total" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="dev_proyecto_search_view" model="ir.ui.view">
+        <field name="name">dev.proyecto.search</field>
+        <field name="model">dev.proyecto</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="search_presupuesto" string="Presupuesto > 1mil" domain="[('presupuesto','>=',1000)]" />
+                <filter name="search_borrador" string="Borrador" domain="[('estado','=','borrador')]" />
+                <filter name="search_progreso" string="En progreso" domain="[('estado','=','progreso')]" />
+                <filter name="search_finalizado" string="Finalizado" domain="[('estado','=','finalizado')]" />
+                <group expand="0" string="Agrupar por...">
+                    <filter name="group_by_estado" string="Estados" context="{'group_by':'estado'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="proyecto_list_action" model="ir.actions.act_window">
+        <field name="name">Proyectos</field>
+        <field name="res_model">dev.proyecto</field>
+        <field name="search_view_id" ref="dev_proyecto_search_view"/>
+        <field name="view_mode">tree,form,kanban,calendar,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer proyecto</p>
+        </field>
+    </record>
+</odoo>

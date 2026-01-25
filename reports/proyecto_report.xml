@@ -1,0 +1,93 @@
+<odoo>
+    <template id="dev_proyecto_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <!-- incluye formato -->
+                <t t-call="web.external_layout">
+                    <!-- cada elemento en una pagina -->
+                    <div class="page">
+
+                        <h2>Ficha de Proyecto</h2>
+                        <hr/>
+
+                        <p>
+                            <strong>Nombre del proyecto:</strong>
+                            <span t-esc="doc.nombre"/>
+                        </p>
+
+                        <p>
+                            <strong>Descripción:</strong>
+                            <span t-esc="doc.descripcion"/>
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            <span t-esc="doc.estado"/>
+                        </p>
+
+                        <p>
+                            <strong>Duración:</strong>
+                            <span t-esc="doc.fecha_inicio"/>
+                            <span t-esc="doc.fecha_fin"/>
+                        </p>
+
+                        <p>
+                            <strong>Presupuesto con porcentaje aplicado (-20%):</strong>
+                            <span t-esc="doc.presupuesto_total"/>
+                        </p>
+                        <br/>
+
+                        <h3>Cliente asociado</h3>
+
+                        <t t-if="doc.id_cliente_empresa">
+                            <p>
+                                <strong>Nombre del cliente:</strong>
+                                <span t-esc="doc.id_cliente_empresa.nombre_empresa"/>
+                            </p>
+                        </t>
+
+                        <t t-if="not doc.id_cliente_empresa">
+                            <p>No hay cliente asociado a este proyecto.</p>
+                        </t>
+
+                        <h3>Manager asociado</h3>
+                        <!-- <t t-if="doc.id_manager">
+                            <p>
+                                <strong>Nombre del manager:</strong>
+                                <span t-esc="doc.id_manager.nombre"/>
+                            </p>
+                        </t>
+                        <t t-if="not doc.id_manager">
+                            <p>No hay manager asociado a este proyecto.</p>
+                        </t> -->
+
+                        <h3>Tareas asociadas</h3>
+                        <!-- <t t-if="doc.ids_tareas">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre de la tarea</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.ids_tareas" t-as="tarea">
+                                        <tr>
+                                            <td>
+                                                <span t-esc="tarea.nombre"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="not doc.ids_tareas">
+                            <p>No hay tareas asociadas a este proyecto.</p>
+                        </t> -->
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

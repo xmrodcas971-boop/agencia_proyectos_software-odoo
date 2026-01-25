@@ -1,0 +1,133 @@
+<odoo>
+    <data>
+
+        <record id="dev_tecnologia_form_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.form</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <form string="Tecnología">
+                    <sheet layout="auto">
+                        <group>
+                            <field name="nombre_empresa"/>
+                            <field name="tipo"/>
+                            <field name="fecha"/>
+                            <field name="num_tareas" readonly="1"/>
+                            <field name="ids_tareas"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="dev_tecnologia_tree_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.tree</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <tree string="Tecnologías">
+                    <field name="nombre_empresa"/>
+                    <field name="tipo"/>
+                    <field name="fecha"/>
+                    <field name="num_tareas"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="dev_tecnologia_graph_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.graph</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <graph string="Numero de tecnologias por tipo" type="bar">
+                    <field name="id" type="measure"/>
+                    <field name="tipo" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="dev_tecnologia_calendar_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.calendar</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <calendar string="Tecnologias" date_start="fecha">
+                    <field name="nombre_empresa"/>
+                    <field name="tipo"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="dev_tecnologia_search_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.search</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Tecnologías">
+
+                    <filter name="solo_lenguajes" string="Lenguajes" domain="[('tipo','=','lenguaje')]"/>
+                    <filter name="solo_frameworks" string="Frameworks" domain="[('tipo','=','framework')]"/>
+                    <filter name="recientes" string="Más recientes" context="{'order_by': 'create_date desc'}"/>
+
+                    <group expand="0" string="Agrupar por...">
+                        <filter name="group_by_tipo" string="Tipo" context="{'group_by':'tipo'}"/>
+                        <filter name="group_by_fecha" string="Fecha" context="{'group_by':'fecha'}"/>
+                    </group>
+
+                    <field name="nombre_empresa"/>
+                    <field name="tipo"/>
+                    <field name="fecha"/>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="dev_tecnologia_kanban_view" model="ir.ui.view">
+            <field name="name">dev.tecnologia.kanban</field>
+            <field name="model">dev.tecnologia</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column">
+
+                    <!-- Campos que el kanban necesita cargar -->
+                    <field name="nombre_empresa"/>
+                    <field name="tipo"/>
+                    <field name="fecha"/>
+
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_card">
+
+                                <!-- Cabecera -->
+                                <div class="o_kanban_card_header">
+                                    <strong>
+                                        <field name="nombre_empresa"/>
+                                    </strong>
+                                </div>
+
+                                <!-- Contenido -->
+                                <div class="o_kanban_card_content">
+                                    <div>
+                                        <strong>Tipo:</strong>
+                                        <field name="tipo"/>
+                                    </div>
+
+                                    <div>
+                                        <strong>Fecha:</strong>
+                                        <field name="fecha"/>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </t>
+                    </templates>
+
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tecnologia_list_action" model="ir.actions.act_window">
+            <field name="name">Tecnologias</field>
+            <field name="res_model">dev.tecnologia</field>
+            <field name="view_mode">tree,form,graph,calendar,kanban</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Crea la primera tecnologia</p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

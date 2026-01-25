@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_dev_manager" model="res.groups">
+        <field name="name">Agencia de Proyectos de Software / Manager</field>
+    </record>
+</odoo>

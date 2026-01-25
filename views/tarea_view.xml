@@ -1,0 +1,150 @@
+<odoo>
+    <record id="dev_tarea_form_view" model="ir.ui.view">
+        <field name="name">dev.tarea.form</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <form string="Tarea">
+                <header>
+                    <button name="btn_iniciar" type="object" string="Iniciar" class="btn-primary" attrs="{'invisible': [('estado', '!=', 'pendiente')]}"/>
+                    <button name="btn_revision" type="object" string="Enviar a revisión" class="btn-info" attrs="{'invisible': [('estado', '!=', 'progreso')]}"/>
+                    <button name="btn_finalizar" type="object" string="Finalizar" class="btn-success" attrs="{'invisible': [('estado', '!=', 'revision')]}"/>
+                    <button name="btn_bloquear" type="object" string="Bloquear" class="btn-danger" attrs="{'invisible': [('estado', '!=', 'progreso')]}"/>
+                </header>
+                <sheet layout="auto">
+                    <group>
+                        <field name="nombre_tarea"/>
+                        <field name="descripcion"/>
+                    </group>
+                    <group>
+                        <field name="horas_estimadas"/>
+                        <field name="tipo_tarea" readonly="1"/>
+                        <field name="estado"/>
+                        <field name="fecha"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dev_tarea_tree_view" model="ir.ui.view">
+        <field name="name">dev.tarea.tree</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <tree string="Tareas">
+                <field name="nombre_tarea"/>
+                <field name="descripcion"/>
+                <field name="horas_estimadas"/>
+                <field name="estado"/>
+                <field name="fecha"/>
+                <field name="tipo_tarea"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dev_tarea_graph_view" model="ir.ui.view">
+        <field name="name">dev.tarea.graph</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <graph string="Horas estimadas por estado" type="bar">
+                <field name="horas_estimadas" type="measure"/>
+                <field name="estado" type="row" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="dev_tarea_calendar_view" model="ir.ui.view">
+        <field name="name">dev.tarea.calendar</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <calendar string="Tareas" date_start="fecha">
+                <field name="nombre_tarea"/>
+                <field name="descripcion"/>
+                <field name="horas_estimadas"/>
+                <field name="estado"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="dev_tarea_search_view" model="ir.ui.view">
+        <field name="name">dev.tarea.search</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Tareas">
+
+                <filter name="tareas_cortas" string="menos de 5 horas" domain="[('horas_estimadas','&lt;',5)]"/>
+                <filter name="sin_descripcion" string="Sin descripción" domain="[('descripcion','=',False)]"/>
+                <filter name="antiguas" string="Antes de hoy" domain="[('fecha','&lt;','2026-01-01')]"/>
+
+                <group expand="0" string="Agrupar por...">
+                    <filter name="group_by_horas" string="Horas estimadas" context="{'group_by':'horas_estimadas'}"/>
+                    <filter name="group_by_fecha" string="Fecha" context="{'group_by':'fecha'}"/>
+                </group>
+
+                <field name="nombre_tarea"/>
+                <field name="fecha"/>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="dev_tarea_kanban_view" model="ir.ui.view">
+        <field name="name">dev.tarea.kanban</field>
+        <field name="model">dev.tarea</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+
+                <!-- Campos que el kanban necesita cargar -->
+                <field name="nombre_tarea"/>
+                <field name="fecha"/>
+                <field name="horas_estimadas"/>
+                <field name="descripcion"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_card">
+
+                            <!-- Cabecera -->
+                            <div class="o_kanban_card_header">
+                                <strong>
+                                    <field name="nombre_tarea"/>
+                                </strong>
+                            </div>
+
+                            <!-- Contenido -->
+                            <div class="o_kanban_card_content">
+
+                                <div>
+                                    <strong>Fecha:</strong>
+                                    <field name="fecha"/>
+                                </div>
+
+                                <div>
+                                    <strong>Horas estimadas:</strong>
+                                    <field name="horas_estimadas"/>
+                                </div>
+
+                                <div>
+                                    <strong>Descripción:</strong>
+                                    <field name="descripcion"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tarea_list_action" model="ir.actions.act_window">
+        <field name="name">Tareas</field>
+        <field name="res_model">dev.tarea</field>
+        <field name="view_mode">tree,form,graph,calendar,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea la primera tarea</p>
+        </field>
+    </record>
+
+</odoo>

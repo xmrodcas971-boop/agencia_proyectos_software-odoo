@@ -1,0 +1,54 @@
+<odoo>
+    <template id="dev_tarea_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h2>Ficha de Tarea</h2>
+                        <hr/>
+
+                        <p>
+                            <strong>Nombre:</strong>
+                            <span t-esc="doc.nombre_tarea"/>
+                        </p>
+                        <p>
+                            <strong>Descripción:</strong>
+                            <span t-esc="doc.descripcion"/>
+                        </p>
+                        <p>
+                            <strong>Horas estimadas:</strong>
+                            <span t-esc="doc.horas_estimadas"/>
+                        </p>
+                        <p>
+                            <strong>Estado:</strong>
+                            <span t-esc="doc.estado"/>
+                        </p>
+                        <p>
+                            <strong>Fecha:</strong>
+                            <span t-esc="doc.fecha"/>
+                        </p>
+
+                        <h3>Tecnologías asociadas</h3>
+
+                        <t t-if="doc.ids_tecnologias">
+                            <ul>
+                                <t t-foreach="doc.ids_tecnologias" t-as="tec">
+                                    <li>
+                                        <strong>Nombre:</strong>
+                                        <span t-esc="tec.nombre_empresa"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </t>
+
+                        <t t-if="not doc.ids_tecnologias">
+                            <p>No hay tecnologías asociadas.</p>
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
